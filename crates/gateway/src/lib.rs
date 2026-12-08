@@ -6,6 +6,7 @@ use dubgateway_core::prelude::*;
 pub mod app;
 pub mod cel;
 pub mod config;
+pub mod llm;
 pub mod management;
 pub mod serdes;
 pub mod state_manager;
@@ -140,6 +141,8 @@ pub struct AiProviderConfig {
     pub name: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub api_key: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub base_url: Option<String>,
     #[serde(default)]
     pub models: Vec<AiModelMapping>,
 }
@@ -149,7 +152,15 @@ pub struct AiProviderConfig {
 #[serde(rename_all = "camelCase")]
 pub struct AiModelMapping {
     pub name: String,
-    pub provider_ref: String,
+    #[serde(default)]
+    pub providers: Vec<AiModelProviderRef>,
+}
+
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub struct AiModelProviderRef {
+    pub name: String,
 }
 
 #[derive(serde::Serialize, Clone, Debug, Default)]

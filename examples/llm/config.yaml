@@ -1,0 +1,9 @@
+llm:
+  port: 6010
+  ai:
+    - name: openai-project-apikey-1 # API key created on the official platform
+      provider: openai
+      models:
+        - name: openai/* # All models in the OpenAI family
+          providers:
+          - name: openai-project-apikey-1 # Corresponds to the name of the API key created on the official platform

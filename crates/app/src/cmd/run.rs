@@ -29,14 +29,18 @@ async fn proxy(cfg: Arc<Config>) -> anyhow::Result<()> {
         .map(|_| ready.register_task("state manager"));
     let app_task = ready.register_task("dubgateway");
     let (drain, drain_watcher) = gateway::management::Drain::new();
-    let management_tasks = gateway::app::start_management(
+    let mut server_tasks = gateway::app::start_management(
         cfg.admin_addr.clone(),
         cfg.health_addr.clone(),
         config_dump,
         ready,
-        drain_watcher,
+        drain_watcher.clone(),
     )
     .await?;
+    if let Some(llm_cfg) = cfg.llm.clone() {
+        let llm_task = gateway::app::start_llm(llm_cfg, &cfg.routes, drain_watcher).await?;
+        server_tasks.push(llm_task);
+    }
     let state_manager = match cfg.xds.local_config.clone() {
         Some(source) => Some(gateway::state_manager::StateManager::new(source).await?),
         None => None,
@@ -48,7 +52,7 @@ async fn proxy(cfg: Arc<Config>) -> anyhow::Result<()> {
         cfg.termination_min_deadline,
         cfg.termination_max_deadline,
         drain,
-        management_tasks,
+        server_tasks,
     )
     .await;
     if let Some(task) = state_task {

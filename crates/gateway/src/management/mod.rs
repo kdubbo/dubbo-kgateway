@@ -1,7 +1,7 @@
 mod admin;
 mod drain;
 mod health;
-mod hyper_helpers;
+pub(crate) mod hyper_helpers;
 mod readiness;
 
 use crate::Address;

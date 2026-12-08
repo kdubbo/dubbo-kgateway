@@ -1,0 +1,11 @@
+routes:
+  - gateways: 6030
+    hostnames:
+      - example.com
+    matches:
+      - path:
+          pathPrefix: /a2a
+        method: get
+    policies:
+      a2a: {}
+    name: apis

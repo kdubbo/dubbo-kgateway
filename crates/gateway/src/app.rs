@@ -11,6 +11,14 @@ pub async fn start_management(
     crate::management::start(admin_addr, health_addr, config, ready, drain).await
 }
 
+pub async fn start_llm(
+    llm_config: crate::LlmConfig,
+    routes: &[crate::RouteConfig],
+    drain: crate::management::DrainWatcher,
+) -> anyhow::Result<tokio::task::JoinHandle<()>> {
+    crate::llm::start(llm_config, routes, drain).await
+}
+
 pub async fn wait_termination(
     termination_min_deadline: Duration,
     termination_max_deadline: Duration,

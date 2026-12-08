@@ -6,7 +6,7 @@ edition.workspace = true
 license.workspace = true
 
 [dependencies]
-dubgateway = { package = "dubgateway-gateway", path = "../gateway", features = ["schema"] }
+dubgateway = { path = "../gateway", features = ["schema"] }
 anyhow = "1"
 fs-err = "2.11"
 serde_json.workspace = true

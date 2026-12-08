@@ -1,0 +1,9 @@
+mcp:
+  gateways: 6020
+  targets:
+    - name: journey
+      mcp:
+        host: http://localhost:8080/mcp
+  statefulMode: stateful # stateful or stateless
+  prefixMode: always # always or never
+  failureMode: failOpen # failOpen or failClosed

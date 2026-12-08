@@ -74,19 +74,39 @@
         "name": {
           "type": "string"
         },
-        "providerRef": {
+        "providers": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/AiModelProviderRef"
+          }
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "AiModelProviderRef": {
+      "type": "object",
+      "properties": {
+        "name": {
           "type": "string"
         }
       },
       "required": [
-        "name",
-        "providerRef"
+        "name"
       ]
     },
     "AiProviderConfig": {
       "type": "object",
       "properties": {
         "apiKey": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "baseUrl": {
           "type": [
             "string",
             "null"
